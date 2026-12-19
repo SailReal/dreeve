@@ -10,6 +10,7 @@
 @import "./components/sorting/drag-sort.css";
 @import "./components/overlay/dropdown.css";
 @import "./features/filter-dropdown.css";
+@import "./features/route-picker.css";
 @import "./components/form/form.css";
 @import "./components/light-gallery.css";
 @import "./components/loader.css";

@@ -22,6 +22,7 @@ Activity: Actividad
 'Activity description': 'Descripción de la actividad'
 'Activity management': 'Gestión de actividades'
 'Activity name': 'Nombre de la actividad'
+'Activity type': 'Activity type'
 'Activity visibilities to import': 'Visibilidades de actividad a importar'
 Add: Añadir
 'Add Eddington': 'Añadir Eddington'
@@ -150,6 +151,7 @@ Daemon: Daemon
 'Date & time': 'Fecha y hora'
 'Date range': 'Rango de fechas'
 'Date range based': 'Basado en rango de fechas'
+Day: Day
 'Define what needs doing and how often.': 'Define qué se debe hacer y con qué frecuencia.'
 Delete: Eliminar
 'Delete activities': 'Eliminar actividades'
@@ -174,6 +176,7 @@ Display: Visualización
 Distance: Distancia
 'Do not download activity photos': 'No descargar las fotos de las actividades'
 Done: Hecho
+'Download GPX': 'Download GPX'
 'Download backup': 'Descargar copia de seguridad'
 'Download log file': 'Descargar archivo de registro'
 'Download original file': 'Descargar archivo original'
@@ -227,8 +230,10 @@ Female: Mujer
 'File upload': 'Subida de archivos'
 'File upload is only available in file import mode': 'La subida de archivos solo está disponible en el modo de importación de archivos'
 Filename: 'Nombre del archivo'
+'Fill in at least one. Moving time is compared with how long the route took you before.': 'Fill in at least one. Moving time is compared with how long the route took you before.'
 'Fill in “Taken on” first.': 'Rellena primero «Tomada el».'
 Filter: Filtro
+'Find routes': 'Find routes'
 'First name': Nombre
 'Fixed value': 'Valor fijo'
 Friday: Viernes
@@ -257,6 +262,7 @@ General: General
 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'Historial de peso (en kg o libras, según el sistema de unidades elegido en la apariencia). Necesario para calcular los w/kg relativos.'
 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Mantén pulsado ctrl (⌘ en Mac) para hacer zoom en el mapa con la rueda del ratón'
 Hours: Horas
+'How far a route may be off each value.': 'How far a route may be off each value.'
 'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'Frecuencia (en minutos, entre 1 y 60) con la que se procesan los eventos de webhook en cola.'
 If: Si
 'If all of these match': 'Si todo esto coincide'
@@ -278,15 +284,19 @@ Import: Importar
 'Imports new Strava activities.': 'Importa nuevas actividades de Strava.'
 'In collection': 'En la colección'
 'Include retired gear': 'Incluir equipamiento retirado'
+'Increase the tolerance or start over.': 'Increase the tolerance or start over.'
 Info: Info
 'Installed on': 'Instalado en'
 Instance: Instancia
 'Intro text': 'Texto de introducción'
 'Invalid CSRF token.': 'Token CSRF no válido.'
 'Issuer URL': 'URL del emisor'
+'It is the only route left on your shortlist.': 'It is the only route left on your shortlist.'
 'It will not be suggested again. Its activities are not deleted.': 'No se volverá a sugerir. Sus actividades no se eliminan.'
 'Its activities are not deleted. This action cannot be undone.': 'Sus actividades no se eliminan. Esta acción no se puede deshacer.'
+'Keep looking': 'Keep looking'
 Label: Etiqueta
+'Last done on {date}': 'Last done on {date}'
 'Last name': Apellidos
 Latitude: Latitud
 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Déjalo todo sin marcar para importar todos los tipos de deporte. ⚠️ Restringir esto después de haber importado actividades eliminará las actividades de los tipos de deporte excluidos.'
@@ -296,6 +306,7 @@ Latitude: Latitud
 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': 'Permite que un asistente de IA como Claude o Cursor lea tus datos a través del servidor MCP. La clave solo da acceso de lectura, no puede cambiar nada.'
 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': 'Permite que un cliente externo acceda a la API por HTTP. La clave es lo único que protege la API, así que trátala como una contraseña.'
 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Te permite iniciar sesión en el panel de administración con tu propio proveedor de identidad, además del usuario y la contraseña de administrador.'
+Like: Like
 'Loading the route...': 'Cargando la ruta...'
 'Local backup': 'Copia de seguridad local'
 Locale: Idioma
@@ -353,6 +364,7 @@ Monday: Lunes
 'No location': 'Sin ubicación'
 'No logs yet.': 'Aún no hay registros.'
 'No maintenance logs yet.': 'Aún no hay registros de mantenimiento.'
+'No more routes to swipe.': 'No more routes to swipe.'
 'No recording devices yet.': 'Aún no hay dispositivos de grabación.'
 'No rule applies': 'No se aplica ninguna regla'
 'No rules selected yet.': 'Aún no se han seleccionado reglas.'
@@ -361,6 +373,7 @@ Monday: Lunes
 'No sport types selected': 'No se han seleccionado tipos de deporte'
 'No suggestions found.': 'No se han encontrado sugerencias.'
 'No unit': 'Sin unidad'
+Nope: Nope
 'Normal date format': 'Formato de fecha normal'
 'Not configured, API access is disabled': 'No configurado, el acceso a la API está desactivado'
 'Not configured, MCP server is disabled': 'No configurado, el servidor MCP está desactivado'
@@ -383,6 +396,7 @@ Notifications: Notificaciones
 'Only show activities with a map': 'Mostrar solo actividades con mapa'
 'Only the last 512 KB of this log file is shown.': 'Solo se muestran los últimos 512 KB de este archivo de registro.'
 "Oops, looks like you've wandered off the map! 🗺️": '¡Vaya, parece que te has salido del mapa! 🗺️'
+Open: Open
 Operator: Operador
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'YAML opcional para zonas específicas de rango de fechas y tipo de deporte. Déjalo en blanco a menos que sepas que lo necesitas.'
 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': 'Enlace opcional a tu foto de perfil, mostrada en la barra de navegación. Se recomienda una imagen cuadrada. Déjalo en blanco para desactivarla.'
@@ -429,6 +443,7 @@ Remove: Quitar
 'Remove challenge': 'Quitar reto'
 'Remove command': 'Quitar comando'
 'Remove condition': 'Quitar condición'
+'Remove from shortlist': 'Remove from shortlist'
 'Remove gear': 'Quitar equipamiento'
 'Remove goal': 'Quitar objetivo'
 'Remove installation': 'Quitar instalación'
@@ -453,6 +468,9 @@ Retired: Retirado
 'Return to app': 'Volver a la aplicación'
 Ride: Ciclismo
 'Rolling window (days)': 'Ventana móvil (días)'
+'Round {round}': 'Round {round}'
+'Route picker': 'Route picker'
+'Routes you swipe right end up here.': 'Routes you swipe right end up here.'
 Rules: Reglas
 'Rules to apply': 'Reglas a aplicar'
 Saturday: Sábado
@@ -464,6 +482,7 @@ Saving...: Guardando...
 'Scheduled actions': 'Acciones programadas'
 'Search and add a single activity to the collection.': 'Busca y añade una sola actividad a la colección.'
 'Search by name, date or activity ID': 'Buscar por nombre, fecha o ID de actividad'
+Searching...: Searching...
 Seconds: Segundos
 Security: Seguridad
 'See the {phpDateFormat}.': 'Consulta la {phpDateFormat}.'
@@ -501,6 +520,7 @@ Services: Servicios
 Settings: Ajustes
 'Short date format': 'Formato de fecha corta'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Atajos que el usuario puede elegir en el asistente de entrenamiento. No añadas una barra inclinada al principio del comando.'
+Shortlist: Shortlist
 'Show in dashboard widget': 'Mostrar en el widget del panel de control'
 'Show options': 'Mostrar opciones'
 'Show password': 'Mostrar contraseña'
@@ -525,6 +545,7 @@ Source: Origen
 'Start date': 'Fecha de inicio'
 'Start date and time': 'Fecha y hora de inicio'
 'Start hour of each period': 'Hora de inicio de cada periodo'
+'Start over': 'Start over'
 'Starts near': 'Empieza cerca de'
 'Stop processing further rules when this rule matches': 'Detener el procesamiento de más reglas cuando esta regla coincida'
 'Stops after match': 'Se detiene tras coincidir'
@@ -547,11 +568,15 @@ Suggested: Sugerido
 "Suggestions based on your activities that aren't in a collection yet.": 'Sugerencias basadas en tus actividades que aún no están en una colección.'
 Sunday: Domingo
 'Supported types': 'Tipos soportados'
+'Swipe right to keep, left to drop, or tap the star if this is the one.': 'Swipe right to keep, left to drop, or tap the star if this is the one.'
+'Swipe right to shortlist, left to skip, or tap the star if this is the one.': 'Swipe right to shortlist, left to skip, or tap the star if this is the one.'
+'Swipe through routes you have done before and pick one for the day.': 'Swipe through routes you have done before and pick one for the day.'
 System: Sistema
 'Taken on': 'Tomada el'
 Task: Tarea
 'Task name': 'Nombre de la tarea'
 Tasks: Tareas
+'Tell us what you are up for to get route suggestions.': 'Tell us what you are up for to get route suggestions.'
 'Test automation rules': 'Probar reglas de automatización'
 'Test rules': 'Probar reglas'
 'The URL the app is hosted on.': 'La URL donde está alojada la aplicación.'
@@ -603,6 +628,7 @@ Tasks: Tareas
 'This activity has no GPS data.': 'Esta actividad no tiene datos GPS.'
 'This collection has no activities yet.': 'Esta colección aún no tiene actividades.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Este componente está montado en múltiples equipamientos, elige al que le hiciste el mantenimiento.'
+'This is the one': 'This is the one'
 'This location is far from the route, so the photo will not show on the activity map.': 'Esta ubicación está lejos de la ruta, así que la foto no se mostrará en el mapa de la actividad.'
 'This only removes the import record, the imported activity is kept.': 'Esto solo elimina el registro de importación, la actividad importada se mantiene.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Esta página muestra una clave diferente cada vez que se abre, y solo se aplica la que está en tu archivo de entorno.'
@@ -618,6 +644,7 @@ Title: Título
 To: Hasta
 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'Token utilizado para validar las peticiones entrantes de webhooks de Strava. Necesario cuando los webhooks están activados.'
 "Tokens are replaced with the activity's values when the rule runs.": 'Los tokens se reemplazan con los valores de la actividad cuando se ejecuta la regla.'
+Tolerance: Tolerance
 'Total size exceeds {max} MB': 'El tamaño total supera los {max} MB'
 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': 'Haz un seguimiento del uso del equipamiento a partir de tus actividades y mantente al día con el mantenimiento basado en uso y tiempo.'
 Tuesday: Martes
@@ -625,6 +652,7 @@ Tuesday: Martes
 Type: Tipo
 URL: URL
 'Unchecked activities are removed from the collection when you save.': 'Las actividades desmarcadas se quitan de la colección al guardar.'
+Undo: Undo
 Unit: Unidad
 'Unit system': 'Sistema de unidades'
 'Units & language': 'Unidades e idioma'
@@ -642,6 +670,7 @@ Uploading...: Subiendo...
 Username: 'Nombre de usuario'
 'Verify token': 'Verificar token'
 Version: Versión
+'View last activity': 'View last activity'
 Warning: Advertencia
 'Weather and reverse geocoding have been retrieved.': 'Se ha recuperado el clima y la geocodificación inversa.'
 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': 'No se pudo recuperar el clima y/o la geocodificación inversa cuando se importó esta actividad.'
@@ -650,6 +679,7 @@ Wednesday: Miércoles
 Weekday: 'Día de la semana'
 Weekdays: 'Días de la semana'
 Weigh-ins: Pesajes
+'What are you up for?': 'What are you up for?'
 'What is my FTP?': '¿Cuál es mi FTP?'
 'What to import': 'Qué importar'
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Si está marcado, no se procesarán más reglas una vez que esta coincida. Desmárcalo para permitir que también se ejecuten las reglas posteriores. Éstas pueden sobrescribir los cambios de esta regla.'
@@ -659,6 +689,7 @@ Weigh-ins: Pesajes
 'When enabled, activities without a route, like indoor rides, are left out.': 'Si está activado, se omiten las actividades sin ruta, como el ciclismo indoor.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Si está activado, se omite el equipamiento marcado como retirado. Sus componentes no aumentarán el uso y no se hará seguimiento de su mantenimiento.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Si está configurado, las peticiones al panel de administración desde cualquier otra dirección IP serán rechazadas.'
+'Which routes from your shortlist do you want to keep?': 'Which routes from your shortlist do you want to keep?'
 "Without a cover image, the first photo of the collection's activities is used.": 'Sin imagen de portada, se usa la primera foto de las actividades de la colección.'
 'Workout type': 'Tipo de entrenamiento'
 'You can add it back to your dashboard again later.': 'Puedes volver a añadirlo a tu panel de control más tarde.'
@@ -673,6 +704,7 @@ Weigh-ins: Pesajes
 'Your gender. Used to determine activity training load.': 'Tu género. Utilizado para determinar la carga de entrenamiento de la actividad.'
 'Your measured max heart rate, applied from the given date onwards.': 'Tu frecuencia cardíaca máxima medida, aplicada a partir de la fecha indicada.'
 'Your measured resting heart rate, applied from the given date onwards.': 'Tu frecuencia cardíaca en reposo medida, aplicada a partir de la fecha indicada.'
+'Your route for {day}': 'Your route for {day}'
 Zone: Zona
 'Zoom level': 'Nivel de zoom'
 'active days': 'días activos'

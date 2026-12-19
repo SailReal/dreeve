@@ -1,0 +1,27 @@
+<li class="flex flex-col gap-2 px-4 py-3 border-t border-gray-100 sm:flex-row sm:items-center" data-route-picker-shortlist-item="{{ candidate.getKey() }}">
+    <div class="min-w-0 grow">
+        <a href="{{ relativeUrl(path('activity', {activityId: candidate.getMostRecentActivityId()})) }}"
+           class="block truncate text-sm font-medium text-blue-600 hover:underline">{{ candidate.getName() }}</a>
+        {% include 'html/admin/page/route-picker/_route-stats.html.twig' %}
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+        <form data-dispatch-command="{{ commands.swipe }}" class="inline-flex">
+            <input type="hidden" name="day" value="{{ session.getDayAsString() }}">
+            <input type="hidden" name="candidateKey" value="{{ candidate.getKey() }}">
+            <input type="hidden" name="decision" value="{{ decisions.superLike }}">
+            <button type="submit" data-has-loading-state class="btn--primary btn--small">
+                {{ svg('star', 'size-3.5') }}
+                <span>{{ "This is the one"|trans({}, 'admin') }}</span>
+            </button>
+        </form>
+        <form data-dispatch-command="{{ commands.swipe }}" class="inline-flex">
+            <input type="hidden" name="day" value="{{ session.getDayAsString() }}">
+            <input type="hidden" name="candidateKey" value="{{ candidate.getKey() }}">
+            <button type="submit" class="inline-flex items-center justify-center text-gray-500 transition-colors hover:text-red-600"
+                    title="{{ "Remove from shortlist"|trans({}, 'admin') }}">
+                <span class="sr-only">{{ "Remove from shortlist"|trans({}, 'admin') }}</span>
+                {{ svg('trash') }}
+            </button>
+        </form>
+    </div>
+</li>

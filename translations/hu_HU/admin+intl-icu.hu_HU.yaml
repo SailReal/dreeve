@@ -22,6 +22,7 @@ Activity: Tevékenység
 'Activity description': 'Tevékenység leírása'
 'Activity management': 'Tevékenységek kezelése'
 'Activity name': 'Tevékenység neve'
+'Activity type': 'Activity type'
 'Activity visibilities to import': 'Importálandó tevékenység-láthatóságok'
 Add: Add
 'Add Eddington': 'Eddington hozzáadása'
@@ -150,6 +151,7 @@ Daemon: Daemon
 'Date & time': 'Date & time'
 'Date range': 'Date range'
 'Date range based': 'Dátumtartomány alapú'
+Day: Day
 'Define what needs doing and how often.': 'Add meg, mit kell csinálni és milyen gyakran.'
 Delete: Törlés
 'Delete activities': 'Delete activities'
@@ -174,6 +176,7 @@ Display: Display
 Distance: Távolság
 'Do not download activity photos': 'Do not download activity photos'
 Done: Kész
+'Download GPX': 'Download GPX'
 'Download backup': 'Download backup'
 'Download log file': 'Download log file'
 'Download original file': 'Download original file'
@@ -227,8 +230,10 @@ Female: Nő
 'File upload': Fájlfeltöltés
 'File upload is only available in file import mode': 'A fájlfeltöltés csak fájlimportálás módban érhető el'
 Filename: Fájlnév
+'Fill in at least one. Moving time is compared with how long the route took you before.': 'Fill in at least one. Moving time is compared with how long the route took you before.'
 'Fill in “Taken on” first.': 'Fill in “Taken on” first.'
 Filter: Szűrő
+'Find routes': 'Find routes'
 'First name': Keresztnév
 'Fixed value': 'Rögzített érték'
 Friday: Péntek
@@ -257,6 +262,7 @@ General: Általános
 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.'
 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Tartsd lenyomva a Ctrl-t (⌘ Mac-en) a térkép nagyításához a görgővel'
 Hours: Óra
+'How far a route may be off each value.': 'How far a route may be off each value.'
 'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'Milyen gyakran (percben, 1 és 60 között) kerülnek feldolgozásra a sorban álló webhook-események.'
 If: Ha
 'If all of these match': 'Ha mindegyik illeszkedik'
@@ -278,15 +284,19 @@ Import: Importálás
 'Imports new Strava activities.': 'Importálja az új Strava-tevékenységeket.'
 'In collection': 'In collection'
 'Include retired gear': 'Nyugdíjazott felszerelés belefoglalása'
+'Increase the tolerance or start over.': 'Increase the tolerance or start over.'
 Info: Infó
 'Installed on': 'Installed on'
 Instance: Instance
 'Intro text': 'Bevezető szöveg'
 'Invalid CSRF token.': 'Érvénytelen CSRF-token.'
 'Issuer URL': 'Issuer URL'
+'It is the only route left on your shortlist.': 'It is the only route left on your shortlist.'
 'It will not be suggested again. Its activities are not deleted.': 'It will not be suggested again. Its activities are not deleted.'
 'Its activities are not deleted. This action cannot be undone.': 'Its activities are not deleted. This action cannot be undone.'
+'Keep looking': 'Keep looking'
 Label: Címke
+'Last done on {date}': 'Last done on {date}'
 'Last name': Vezetéknév
 Latitude: Szélesség
 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Hagyj mindent bejelöletlenül az összes sporttípus importálásához. ⚠️ Ennek korlátozása a tevékenységek importálása után törli a kizárt sporttípusú tevékenységeket.'
@@ -296,6 +306,7 @@ Latitude: Szélesség
 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.'
 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.'
 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.'
+Like: Like
 'Loading the route...': 'Loading the route...'
 'Local backup': 'Local backup'
 Locale: Nyelv
@@ -353,6 +364,7 @@ Monday: Hétfő
 'No location': 'No location'
 'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'Még nincsenek karbantartási naplók.'
+'No more routes to swipe.': 'No more routes to swipe.'
 'No recording devices yet.': 'Még nincsenek rögzítő eszközök.'
 'No rule applies': 'Nincs érvényes szabály'
 'No rules selected yet.': 'Még nincs kiválasztott szabály.'
@@ -361,6 +373,7 @@ Monday: Hétfő
 'No sport types selected': 'Nincs kiválasztott sporttípus'
 'No suggestions found.': 'No suggestions found.'
 'No unit': 'Nincs mértékegység'
+Nope: Nope
 'Normal date format': 'Normál dátumformátum'
 'Not configured, API access is disabled': 'Not configured, API access is disabled'
 'Not configured, MCP server is disabled': 'Not configured, MCP server is disabled'
@@ -383,6 +396,7 @@ Notifications: Notifications
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppá, úgy tűnik, letértél a térképről! 🗺️'
+Open: Open
 Operator: Operátor
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Opcionális YAML a dátumtartomány- és sporttípus-specifikus zónákhoz. Hagyd üresen, hacsak nem tudod biztosan, hogy szükséged van rá.'
 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': 'Opcionális link a profilképedhez, amely a navigációs sávban jelenik meg. Négyzet alakú kép ajánlott. Hagyd üresen a letiltásához.'
@@ -429,6 +443,7 @@ Remove: Eltávolítás
 'Remove challenge': 'Kihívás eltávolítása'
 'Remove command': 'Parancs eltávolítása'
 'Remove condition': 'Feltétel eltávolítása'
+'Remove from shortlist': 'Remove from shortlist'
 'Remove gear': 'Remove gear'
 'Remove goal': 'Cél eltávolítása'
 'Remove installation': 'Remove installation'
@@ -453,6 +468,9 @@ Retired: Nyugdíjazott
 'Return to app': 'Vissza az alkalmazáshoz'
 Ride: Kerékpározás
 'Rolling window (days)': 'Rolling window (days)'
+'Round {round}': 'Round {round}'
+'Route picker': 'Route picker'
+'Routes you swipe right end up here.': 'Routes you swipe right end up here.'
 Rules: Szabályok
 'Rules to apply': 'Alkalmazandó szabályok'
 Saturday: Szombat
@@ -464,6 +482,7 @@ Saving...: Mentés...
 'Scheduled actions': 'Scheduled actions'
 'Search and add a single activity to the collection.': 'Search and add a single activity to the collection.'
 'Search by name, date or activity ID': 'Keresés név, dátum vagy tevékenység-azonosító alapján'
+Searching...: Searching...
 Seconds: Másodperc
 Security: Biztonság
 'See the {phpDateFormat}.': 'See the {phpDateFormat}.'
@@ -501,6 +520,7 @@ Services: Services
 Settings: Beállítások
 'Short date format': 'Rövid dátumformátum'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Gyorsparancsok, amelyeket a felhasználó kiválaszthat az edzésasszisztensben. Ne tedd perjel elé a parancsot.'
+Shortlist: Shortlist
 'Show in dashboard widget': 'Megjelenítés a dashboard widgetben'
 'Show options': 'Beállítások megjelenítése'
 'Show password': 'Jelszó megjelenítése'
@@ -525,6 +545,7 @@ Source: Forrás
 'Start date': 'Start date'
 'Start date and time': 'Kezdő dátum és idő'
 'Start hour of each period': 'Start hour of each period'
+'Start over': 'Start over'
 'Starts near': 'A közelében kezdődik'
 'Stop processing further rules when this rule matches': 'A további szabályok feldolgozásának leállítása, ha ez a szabály illeszkedik'
 'Stops after match': 'Illeszkedés után leáll'
@@ -547,11 +568,15 @@ Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Vasárnap
 'Supported types': 'Támogatott típusok'
+'Swipe right to keep, left to drop, or tap the star if this is the one.': 'Swipe right to keep, left to drop, or tap the star if this is the one.'
+'Swipe right to shortlist, left to skip, or tap the star if this is the one.': 'Swipe right to shortlist, left to skip, or tap the star if this is the one.'
+'Swipe through routes you have done before and pick one for the day.': 'Swipe through routes you have done before and pick one for the day.'
 System: System
 'Taken on': 'Taken on'
 Task: Feladat
 'Task name': 'Feladat neve'
 Tasks: Feladatok
+'Tell us what you are up for to get route suggestions.': 'Tell us what you are up for to get route suggestions.'
 'Test automation rules': 'Automatizálási szabályok tesztelése'
 'Test rules': 'Szabályok tesztelése'
 'The URL the app is hosted on.': 'Az URL, amelyen az alkalmazás elérhető.'
@@ -603,6 +628,7 @@ Tasks: Feladatok
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Ez a komponens több felszerelésre is fel van szerelve, válaszd ki azt, amelyiket szervizelted.'
+'This is the one': 'This is the one'
 'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'Ez csak az importálási rekordot távolítja el, az importált tevékenység megmarad.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Ez az oldal minden megnyitáskor más kulcsot mutat, és csak a környezeti fájlodban lévő érvényesül.'
@@ -618,6 +644,7 @@ Title: Title
 To: Eddig
 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'A bejövő Strava webhook-kérések ellenőrzéséhez használt token. Kötelező, ha a webhookok engedélyezve vannak.'
 "Tokens are replaced with the activity's values when the rule runs.": 'A tokenek a szabály futásakor a tevékenység értékeire cserélődnek.'
+Tolerance: Tolerance
 'Total size exceeds {max} MB': 'A teljes méret meghaladja a(z) {max} MB-ot'
 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': 'Kövesd a felszerelés használatát a tevékenységeidből, és tartsd kézben a használat- és időalapú karbantartást.'
 Tuesday: Kedd
@@ -625,6 +652,7 @@ Tuesday: Kedd
 Type: Típus
 URL: URL
 'Unchecked activities are removed from the collection when you save.': 'Unchecked activities are removed from the collection when you save.'
+Undo: Undo
 Unit: Mértékegység
 'Unit system': Mértékegységrendszer
 'Units & language': 'Units & language'
@@ -642,6 +670,7 @@ Uploading...: Feltöltés...
 Username: Felhasználónév
 'Verify token': 'Ellenőrző token'
 Version: Version
+'View last activity': 'View last activity'
 Warning: Figyelmeztetés
 'Weather and reverse geocoding have been retrieved.': 'Weather and reverse geocoding have been retrieved.'
 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.'
@@ -650,6 +679,7 @@ Wednesday: Szerda
 Weekday: 'Hét napja'
 Weekdays: 'Hét napjai'
 Weigh-ins: Weigh-ins
+'What are you up for?': 'What are you up for?'
 'What is my FTP?': 'Mi az én FTP-m?'
 'What to import': 'What to import'
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Ha be van jelölve, ennek a szabálynak az illeszkedése után nem kerül feldolgozásra több szabály. Szüntesd meg a jelölést, hogy a későbbi szabályok is fussanak. Ezek felülírhatják ennek a szabálynak a módosításait.'
@@ -659,6 +689,7 @@ Weigh-ins: Weigh-ins
 'When enabled, activities without a route, like indoor rides, are left out.': 'Ha be van kapcsolva, az útvonal nélküli tevékenységek, például a beltéri edzések, kimaradnak.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Ha be van kapcsolva, a nyugdíjazottként megjelölt felszerelés kihagyásra kerül. A komponensei nem növelik a használatot, és nem történik karbantartás-követés rájuk.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Ha be van állítva, az adminfelületre bármely más IP-címről érkező kérések elutasításra kerülnek.'
+'Which routes from your shortlist do you want to keep?': 'Which routes from your shortlist do you want to keep?'
 "Without a cover image, the first photo of the collection's activities is used.": "Without a cover image, the first photo of the collection's activities is used."
 'Workout type': Edzéstípus
 'You can add it back to your dashboard again later.': 'Később bármikor visszateheted a dashboardodra.'
@@ -673,6 +704,7 @@ Weigh-ins: Weigh-ins
 'Your gender. Used to determine activity training load.': 'A nemed. A tevékenység edzésterhelésének meghatározásához használt.'
 'Your measured max heart rate, applied from the given date onwards.': 'A mért maximális pulzusod, amely a megadott dátumtól kezdve érvényes.'
 'Your measured resting heart rate, applied from the given date onwards.': 'A mért nyugalmi pulzusod, amely a megadott dátumtól kezdve érvényes.'
+'Your route for {day}': 'Your route for {day}'
 Zone: Zóna
 'Zoom level': 'Nagyítási szint'
 'active days': 'aktív napok'

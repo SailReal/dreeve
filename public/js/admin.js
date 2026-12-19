@@ -17,6 +17,7 @@ import initToasts from "./components/toast";
 import FileDropzoneUpload from "./features/file-upload/file-dropzone-upload";
 import {initImageDropZones} from "./features/file-upload/image-dropzone-upload";
 import initDashboardLayout from "./features/dashboard/dashboard-layout";
+import initRoutePickers from "./features/route-picker/route-picker";
 import initSortableLists from "./components/sorting/sortable-list";
 import initAsyncContent from "./components/async-content";
 import {eventBus, Events} from "./core/event-bus";
@@ -43,6 +44,7 @@ initToasts();
 new FileDropzoneUpload(document).init();
 initImageDropZones(document);
 initDashboardLayout(document);
+initRoutePickers(document);
 initSortableLists(document);
 
 // Async fragments arrive after the initial pass, so their components need initialising

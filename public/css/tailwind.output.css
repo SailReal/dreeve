@@ -111,6 +111,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-spin: spin 1s linear infinite;
     --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -447,6 +448,9 @@
   }
   .-ms-px {
     margin-inline-start: -1px;
+  }
+  .ms-1 {
+    margin-inline-start: var(--spacing);
   }
   .ms-auto {
     margin-inline-start: auto;
@@ -2132,6 +2136,10 @@
     --tw-duration: 500ms;
     transition-duration: 500ms;
   }
+  .ease-in {
+    --tw-ease: var(--ease-in);
+    transition-timing-function: var(--ease-in);
+  }
   .ease-in-out {
     --tw-ease: var(--ease-in-out);
     transition-timing-function: var(--ease-in-out);
@@ -2998,6 +3006,9 @@
     }
     .xl\:grid-cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .xl\:grid-cols-\[22rem_minmax\(0\,1fr\)\] {
+      grid-template-columns: 22rem minmax(0,1fr);
     }
     .xl\:items-center {
       align-items: center;
@@ -5117,6 +5128,172 @@ table.data-table {
       margin-inline-start: 0px;
       width: calc(var(--spacing) * 4);
       height: calc(var(--spacing) * 4);
+    }
+  }
+  .route-picker__deck {
+    position: relative;
+    margin-inline: auto;
+    height: 30rem;
+    width: 100%;
+    max-width: var(--container-md);
+  }
+  .route-picker__card {
+    position: absolute;
+    inset: 0px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-gray-200);
+    background-color: var(--color-white);
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+    will-change: transform;
+    transition: transform 0.2s ease-out;
+    &:not(.route-picker__card--top) {
+      pointer-events: none;
+      transform: scale(0.96) translateY(0.75rem);
+    }
+    &:not(.route-picker__card--top, .route-picker__card--next) {
+      visibility: hidden;
+    }
+    &.route-picker__card--top {
+      cursor: grab;
+    }
+    &.route-picker__card--dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+  }
+  .route-picker__map {
+    position: relative;
+    min-height: 0px;
+    width: 100%;
+    flex-grow: 1;
+    overflow: hidden;
+    background-color: var(--color-gray-100);
+    &.route-picker__map--large {
+      height: calc(var(--spacing) * 80);
+      flex-grow: 0;
+      border-radius: var(--radius-lg);
+    }
+  }
+  .route-picker__stamp {
+    pointer-events: none;
+    position: absolute;
+    top: calc(var(--spacing) * 6);
+    z-index: 1000;
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 4px;
+    background-color: color-mix(in srgb, #ffffff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: var(--spacing);
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    opacity: 0;
+    &.route-picker__stamp--like {
+      left: calc(var(--spacing) * 6);
+      rotate: calc(12deg * -1);
+      border-color: var(--color-green-600);
+      color: var(--color-green-600);
+    }
+    &.route-picker__stamp--nope {
+      right: calc(var(--spacing) * 6);
+      rotate: 12deg;
+      border-color: var(--color-red-600);
+      color: var(--color-red-600);
+    }
+    &.route-picker__stamp--super-like {
+      left: calc(1 / 2 * 100%);
+      --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+      border-color: var(--color-blue-600);
+      white-space: nowrap;
+      color: var(--color-blue-600);
+    }
+  }
+  .route-picker__empty {
+    position: absolute;
+    inset: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing);
+    border-radius: var(--radius-xl);
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+    --tw-border-style: dashed;
+    border-style: dashed;
+    border-color: var(--color-gray-200);
+    padding: calc(var(--spacing) * 6);
+    text-align: center;
+  }
+  .route-picker__button {
+    display: grid;
+    width: calc(var(--spacing) * 14);
+    height: calc(var(--spacing) * 14);
+    cursor: pointer;
+    place-items: center;
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-gray-200);
+    background-color: var(--color-white);
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    & svg {
+      width: calc(var(--spacing) * 7);
+      height: calc(var(--spacing) * 7);
+    }
+    &:hover:not(:disabled) {
+      --tw-scale-x: 110%;
+      --tw-scale-y: 110%;
+      --tw-scale-z: 110%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 40%;
+      --tw-shadow: 0 0 #0000;
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    &.route-picker__button--undo {
+      width: calc(var(--spacing) * 10);
+      height: calc(var(--spacing) * 10);
+      color: var(--color-gray-500);
+      & svg {
+        width: calc(var(--spacing) * 5);
+        height: calc(var(--spacing) * 5);
+      }
+    }
+    &.route-picker__button--nope {
+      color: var(--color-red-600);
+    }
+    &.route-picker__button--super-like {
+      width: calc(var(--spacing) * 12);
+      height: calc(var(--spacing) * 12);
+      color: var(--color-blue-600);
+    }
+    &.route-picker__button--like {
+      color: var(--color-green-600);
     }
   }
 }

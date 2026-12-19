@@ -22,6 +22,7 @@ Activity: Aktivität
 'Activity description': Aktivitätsbeschreibung
 'Activity management': Aktivitätenverwaltung
 'Activity name': Aktivitätsname
+'Activity type': 'Activity type'
 'Activity visibilities to import': 'Import der Aktivitätssichtbarkeit'
 Add: Hinzufügen
 'Add Eddington': 'Eddington hinzufügen'
@@ -150,6 +151,7 @@ Daemon: Daemon
 'Date & time': 'Datum & Zeit'
 'Date range': Datumsbereich
 'Date range based': 'Nach Datumsbereich'
+Day: Day
 'Define what needs doing and how often.': 'Lege fest, was wie oft erledigt werden muss.'
 Delete: Löschen
 'Delete activities': 'Aktivitäten löschen'
@@ -174,6 +176,7 @@ Display: Anzeige
 Distance: Distanz
 'Do not download activity photos': 'Keine Bilder von Aktivitäten herunterladen.'
 Done: Fertig
+'Download GPX': 'Download GPX'
 'Download backup': 'Backup herunterladen'
 'Download log file': 'Download log file'
 'Download original file': 'Originaldatei herunterladen'
@@ -227,8 +230,10 @@ Female: Weiblich
 'File upload': 'Datei Upload'
 'File upload is only available in file import mode': 'Datei-Upload ist nur im Datei Import Modus verfügbar.'
 Filename: Dateiname
+'Fill in at least one. Moving time is compared with how long the route took you before.': 'Fill in at least one. Moving time is compared with how long the route took you before.'
 'Fill in “Taken on” first.': 'Gib zuerst “Aufnahmedatum” an.'
 Filter: Filter
+'Find routes': 'Find routes'
 'First name': Vorname
 'Fixed value': 'Fester Wert'
 Friday: Freitag
@@ -257,6 +262,7 @@ General: Allgemein
 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'Gewichtsverlauf (kg oder Pfund, je nach Einheitensystem). Erforderlich zur Berechnung der relativen Leistung in W/kg.'
 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Halte Strg (⌘ auf dem Mac) gedrückt, um die Karte mit dem Mausrad zu zoomen.'
 Hours: Stunden
+'How far a route may be off each value.': 'How far a route may be off each value.'
 'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'Wie oft (in Minuten, zwischen 1 und 60) in der Warteschlange stehende Webhook-Ereignisse verarbeitet werden.'
 If: Wenn
 'If all of these match': 'Wenn alle Bedingungen erfüllt sind'
@@ -278,15 +284,19 @@ Import: Import
 'Imports new Strava activities.': 'Importiert neue Strava-Aktivitäten'
 'In collection': 'In collection'
 'Include retired gear': 'Ausgemusterte Ausrüstung einbeziehen'
+'Increase the tolerance or start over.': 'Increase the tolerance or start over.'
 Info: Info
 'Installed on': 'Hinzugefügt am'
 Instance: Instanz
 'Intro text': Einleitungstext
 'Invalid CSRF token.': 'Ungültiger CSRF token.'
 'Issuer URL': 'Issuer URL'
+'It is the only route left on your shortlist.': 'It is the only route left on your shortlist.'
 'It will not be suggested again. Its activities are not deleted.': 'Es wird nicht erneut vorgeschlagen. Die zugehörigen Aktivitäten werden nicht gelöscht.'
 'Its activities are not deleted. This action cannot be undone.': 'Die zugehörigen Aktivitäten werden nicht gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.'
+'Keep looking': 'Keep looking'
 Label: Bezeichnung
+'Last done on {date}': 'Last done on {date}'
 'Last name': Nachname
 Latitude: Breitengrad
 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Lasse alle abgewählt, um jede Sportart zu importieren. ⚠️ Wenn du dies einschränkst, nachdem Aktivitäten importiert wurden, werden Aktivitäten von ausgeschlossenen Sportarten gelöscht.'
@@ -296,6 +306,7 @@ Latitude: Breitengrad
 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': 'Mit diesem Schlüssel kann ein KI-Assistent über den MCP-Server deine Aktivitäten lesen, aber nicht verändern. Bewahre ihn sicher auf und behandle ihn wie ein Passwort.'
 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': 'Mit diesem Schlüssel kann ein externer Client über HTTP auf die API zugreifen. Er ist der einzige Schutz für den API\-Zugriff. Bewahre ihn daher sicher auf und behandle ihn wie ein Passwort.'
 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Ermöglicht die Anmeldung im Admin-Panel über einen eigenen Identitätsanbieter, neben dem Administrator-Benutzernamen und Passwort.'
+Like: Like
 'Loading the route...': 'Route wird geladen...'
 'Local backup': 'Lokales Backup'
 Locale: Sprache
@@ -353,6 +364,7 @@ Monday: Montag
 'No location': 'Kein Standort'
 'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'Noch keine Wartungsprotokolle vorhanden.'
+'No more routes to swipe.': 'No more routes to swipe.'
 'No recording devices yet.': 'Noch keine Aufzeichnungsgeräte vorhanden.'
 'No rule applies': 'Keine Regel trifft zu'
 'No rules selected yet.': 'Keine Regel bisher ausgewählt.'
@@ -361,6 +373,7 @@ Monday: Montag
 'No sport types selected': 'Keine Sportarten ausgewählt'
 'No suggestions found.': 'Keine Vorschläge gefunden.'
 'No unit': 'keine Einheit'
+Nope: Nope
 'Normal date format': 'Normales Datumsformat'
 'Not configured, API access is disabled': 'Nicht konfiguriert. Der API-Zugriff ist deaktiviert.'
 'Not configured, MCP server is disabled': 'Nicht konfiguriert. Der MCP-Zugriff ist deaktiviert.'
@@ -383,6 +396,7 @@ Notifications: Benachrichtigungen
 'Only show activities with a map': 'Nur Aktivitäten mit Strecke anzeigen'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppla, da scheinst du dich verirrt zu haben! 🗺️'
+Open: Open
 Operator: Operator
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optionales YAML für datumsbereichs- und sportartspezifische Zonen. Leer lassen, es sei denn, du weißt, dass du es brauchst.'
 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': 'Optionaler Link zu deinem Profilbild, das in der Navigationsleiste angezeigt wird. Ein quadratisches Bild wird empfohlen. Leer lassen, um es zu deaktivieren.'
@@ -429,6 +443,7 @@ Remove: Entfernen
 'Remove challenge': 'Herausforderung entfernen'
 'Remove command': 'Befehl entfernen'
 'Remove condition': 'Bedingung entfernen'
+'Remove from shortlist': 'Remove from shortlist'
 'Remove gear': 'Ausrüstung entfernen'
 'Remove goal': 'Ziel entfernen'
 'Remove installation': 'Montage entfernen'
@@ -453,6 +468,9 @@ Retired: Ausgemustert
 'Return to app': 'Zurück zur App'
 Ride: Radfahrt
 'Rolling window (days)': 'Rollierender Zeitraum (Tage)'
+'Round {round}': 'Round {round}'
+'Route picker': 'Route picker'
+'Routes you swipe right end up here.': 'Routes you swipe right end up here.'
 Rules: Regeln
 'Rules to apply': 'Anzuwendende Regeln'
 Saturday: Samstag
@@ -464,6 +482,7 @@ Saving...: 'Wird gespeichert...'
 'Scheduled actions': 'geplante Aktionen'
 'Search and add a single activity to the collection.': 'Suche eine einzelne Aktivität und füge sie der Sammlung hinzu.'
 'Search by name, date or activity ID': 'Nach Name, Datum oder Aktivitäts-ID suchen'
+Searching...: Searching...
 Seconds: Sekunden
 Security: Sicherheit
 'See the {phpDateFormat}.': 'Siehe {phpDateFormat}.'
@@ -501,6 +520,7 @@ Services: Dienste
 Settings: Einstellungen
 'Short date format': 'Kurzes Datumsformat'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Kurzbefehle, die ein Benutzer im Trainingsassistenten auswählen kann. Dem Befehl keinen Schrägstrich voranstellen.'
+Shortlist: Shortlist
 'Show in dashboard widget': 'Im Dashboard-Widget anzeigen'
 'Show options': 'Optionen anzeigen'
 'Show password': 'Passwort anzeigen'
@@ -525,6 +545,7 @@ Source: Quelle
 'Start date': Startdatum
 'Start date and time': 'Startdatum und -uhrzeit'
 'Start hour of each period': 'Startzeit jedes Zeitraums'
+'Start over': 'Start over'
 'Starts near': 'Beginnt in der Nähe'
 'Stop processing further rules when this rule matches': 'Weitere Regeln ignorieren, wenn diese Regel zutrifft'
 'Stops after match': 'Stoppt nach Treffer'
@@ -547,11 +568,15 @@ Suggesting...: Vorschlagen...
 "Suggestions based on your activities that aren't in a collection yet.": 'Vorschläge basierend auf Aktivitäten, die noch keiner Sammlung zugeordnet sind.'
 Sunday: Sonntag
 'Supported types': 'Unterstützte Typen'
+'Swipe right to keep, left to drop, or tap the star if this is the one.': 'Swipe right to keep, left to drop, or tap the star if this is the one.'
+'Swipe right to shortlist, left to skip, or tap the star if this is the one.': 'Swipe right to shortlist, left to skip, or tap the star if this is the one.'
+'Swipe through routes you have done before and pick one for the day.': 'Swipe through routes you have done before and pick one for the day.'
 System: System
 'Taken on': Aufnahmedatum
 Task: Aufgabe
 'Task name': Aufgabenname
 Tasks: Aufgaben
+'Tell us what you are up for to get route suggestions.': 'Tell us what you are up for to get route suggestions.'
 'Test automation rules': 'Automatisierungsregeln testen'
 'Test rules': 'Regeln testen'
 'The URL the app is hosted on.': 'Die URL, unter der die App gehostet wird.'
@@ -603,6 +628,7 @@ Tasks: Aufgaben
 'This activity has no GPS data.': 'Diese Aktivität enthält keine GPS-Daten.'
 'This collection has no activities yet.': 'Diese Sammlung enthält noch keine Aktivitäten.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Diese Komponente ist an mehreren Ausrüstungen montiert. Wähle die aus, die du gewartet hast.'
+'This is the one': 'This is the one'
 'This location is far from the route, so the photo will not show on the activity map.': 'Dieser Ort liegt weit abseits der Route, daher wird das Foto nicht auf der Aktivitätskarte angezeigt.'
 'This only removes the import record, the imported activity is kept.': 'Dadurch wird lediglich der Importdatensatz entfernt, die importierte Aktivität bleibt erhalten.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Diese Seite zeigt jedes Mal einen anderen Schlüssel an, nur der in deiner Umgebungsdatei wird angewendet.'
@@ -618,6 +644,7 @@ Title: Titel
 To: bis
 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'Token zur Validierung eingehender Strava-Webhook-Anfragen. Erforderlich, wenn Webhooks aktiviert sind.'
 "Tokens are replaced with the activity's values when the rule runs.": 'Die Platzhalter werden beim Ausführen der Regel durch die Werte der Aktivität ersetzt.'
+Tolerance: Tolerance
 'Total size exceeds {max} MB': 'Gesamtgröße überschreitet {max} MB'
 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': 'Verfolge die Nutzung deiner Ausrüstung anhand deiner Aktivitäten und behalte nutzungs- sowie zeitbasierte Wartungen im Blick.'
 Tuesday: Dienstag
@@ -625,6 +652,7 @@ Tuesday: Dienstag
 Type: Typ
 URL: URL
 'Unchecked activities are removed from the collection when you save.': 'Nicht ausgewählte Aktivitäten werden beim Speichern aus der Sammlung entfernt.'
+Undo: Undo
 Unit: Einheit
 'Unit system': Einheitensystem
 'Units & language': 'Einheiten & Sprache'
@@ -642,6 +670,7 @@ Uploading...: 'Wird hochgeladen...'
 Username: Benutzername
 'Verify token': 'Token verifizieren'
 Version: Version
+'View last activity': 'View last activity'
 Warning: Warnung
 'Weather and reverse geocoding have been retrieved.': 'Wetterdaten und Reverse-Geocoding wurden abgerufen.'
 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': 'Wetterdaten und/oder Reverse-Geocoding konnten beim Import dieser Aktivität nicht abgerufen werden.'
@@ -650,6 +679,7 @@ Wednesday: Mittwoch
 Weekday: Wochentag
 Weekdays: Wochentage
 Weigh-ins: Gewichtseinträge
+'What are you up for?': 'What are you up for?'
 'What is my FTP?': 'Was ist meine FTP?'
 'What to import': 'Was soll importiert werden'
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Wenn diese Option aktiviert ist, werden keine weiteren Regeln verarbeitet, sobald diese Regel zutrifft. Deaktiviere die Option, damit auch spätere Regeln ausgeführt werden. Diese können die Änderungen dieser Regel überschreiben.'
@@ -659,6 +689,7 @@ Weigh-ins: Gewichtseinträge
 'When enabled, activities without a route, like indoor rides, are left out.': 'Wenn aktiviert, werden Aktivitäten ohne Route, wie Rollentraining, ausgeschlossen'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Wenn aktiviert, wird als ausgemustert markierte Ausrüstung übersprungen. Ihre Komponenten erhöhen die Nutzung nicht und es wird keine Wartung dafür verfolgt.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Wenn diese Einstellung aktiviert ist, werden Anfragen an den Adminbereich von allen anderen IP-Adressen abgewiesen.'
+'Which routes from your shortlist do you want to keep?': 'Which routes from your shortlist do you want to keep?'
 "Without a cover image, the first photo of the collection's activities is used.": 'Ohne Titelbild wird das erste Foto der Aktivitäten in der Sammlung verwendet.'
 'Workout type': Trainingstyp
 'You can add it back to your dashboard again later.': 'Du kannst es später wieder zu deinem Dashboard hinzufügen.'
@@ -673,6 +704,7 @@ Weigh-ins: Gewichtseinträge
 'Your gender. Used to determine activity training load.': 'Dein Geschlecht. Wird verwendet, um die Trainingsbelastung der Aktivität zu bestimmen.'
 'Your measured max heart rate, applied from the given date onwards.': 'Deine gemessene maximale Herzfrequenz, angewendet ab dem angegebenen Datum.'
 'Your measured resting heart rate, applied from the given date onwards.': 'Dein gemessener Ruhepuls, angewendet ab dem angegebenen Datum.'
+'Your route for {day}': 'Your route for {day}'
 Zone: Zone
 'Zoom level': Zoomstufe
 'active days': 'aktive Tage'

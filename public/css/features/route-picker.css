@@ -1,0 +1,95 @@
+@layer components {
+    .route-picker__deck {
+        @apply relative mx-auto w-full max-w-md h-[30rem];
+    }
+
+    .route-picker__card {
+        @apply absolute inset-0 flex flex-col overflow-hidden bg-white border border-gray-200 rounded-xl shadow-md select-none;
+        touch-action: none;
+        will-change: transform;
+        transition: transform 0.2s ease-out;
+
+        &:not(.route-picker__card--top) {
+            @apply pointer-events-none;
+            transform: scale(0.96) translateY(0.75rem);
+        }
+
+        &:not(.route-picker__card--top, .route-picker__card--next) {
+            @apply invisible;
+        }
+
+        &.route-picker__card--top {
+            @apply cursor-grab;
+        }
+
+        &.route-picker__card--dragging {
+            @apply cursor-grabbing;
+            transition: none;
+        }
+    }
+
+    .route-picker__map {
+        @apply relative w-full grow min-h-0 overflow-hidden bg-gray-100;
+
+        &.route-picker__map--large {
+            @apply h-80 grow-0 rounded-lg;
+        }
+    }
+
+    .route-picker__stamp {
+        @apply absolute top-6 z-[1000] px-3 py-1 text-lg font-extrabold uppercase tracking-wide border-4 rounded-lg pointer-events-none bg-white/80;
+        opacity: 0;
+
+        &.route-picker__stamp--like {
+            @apply left-6 -rotate-12 text-green-600 border-green-600;
+        }
+
+        &.route-picker__stamp--nope {
+            @apply right-6 rotate-12 text-red-600 border-red-600;
+        }
+
+        &.route-picker__stamp--super-like {
+            @apply left-1/2 -translate-x-1/2 text-blue-600 border-blue-600 whitespace-nowrap;
+        }
+    }
+
+    .route-picker__empty {
+        @apply absolute inset-0 flex flex-col items-center justify-center gap-1 p-6 text-center border-2 border-dashed border-gray-200 rounded-xl;
+    }
+
+    .route-picker__button {
+        @apply grid place-items-center size-14 rounded-full bg-white border border-gray-200 shadow-md transition-transform cursor-pointer;
+
+        & svg {
+            @apply size-7;
+        }
+
+        &:hover:not(:disabled) {
+            @apply scale-110;
+        }
+
+        &:disabled {
+            @apply opacity-40 cursor-not-allowed shadow-none;
+        }
+
+        &.route-picker__button--undo {
+            @apply size-10 text-gray-500;
+
+            & svg {
+                @apply size-5;
+            }
+        }
+
+        &.route-picker__button--nope {
+            @apply text-red-600;
+        }
+
+        &.route-picker__button--super-like {
+            @apply size-12 text-blue-600;
+        }
+
+        &.route-picker__button--like {
+            @apply text-green-600;
+        }
+    }
+}

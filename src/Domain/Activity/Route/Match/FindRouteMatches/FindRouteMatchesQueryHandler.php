@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace App\Domain\Activity\Route\Match\FindRouteMatches;
 
 use App\Domain\Activity\ActivityId;
+use App\Domain\Activity\Route\Match\RouteFingerprint;
 use App\Domain\Activity\Route\Match\RouteMatch;
 use App\Domain\Activity\Route\Match\RouteMatches;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Geography\Grid\RouteGrid;
-use App\Domain\Geography\Grid\RouteWaypoints;
 use App\Infrastructure\CQRS\Query\Query;
 use App\Infrastructure\CQRS\Query\QueryHandler;
 use App\Infrastructure\CQRS\Query\Response;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
-use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\Connection;
 
@@ -52,14 +51,18 @@ final readonly class FindRouteMatchesQueryHandler implements QueryHandler
             return new FindRouteMatchesResponse(RouteMatches::empty());
         }
 
-        $subjectCellCount = (int) $subject['cellCount'];
-        if ($subjectCellCount < RouteGrid::MIN_CELL_COUNT) {
+        $subjectFingerprint = RouteFingerprint::fromCompressed(
+            cellCount: (int) $subject['cellCount'],
+            compressedCells: $subject['cells'],
+            compressedWaypoints: $subject['waypoints'],
+            distanceInMeter: (int) $subject['distance'],
+        );
+        if (!$subjectFingerprint->hasEnoughCells()) {
             return new FindRouteMatchesResponse(RouteMatches::empty());
         }
 
-        $subjectCells = $this->decodeCells($subject['cells']);
-        $subjectWaypoints = $this->decodeWaypoints($subject['waypoints']);
-        $subjectDistance = (int) $subject['distance'];
+        $subjectCellCount = $subjectFingerprint->getCellCount();
+        $subjectDistance = $subjectFingerprint->getDistanceInMeter();
 
         $candidates = $this->connection->executeQuery(
             <<<SQL
@@ -100,27 +103,13 @@ final readonly class FindRouteMatchesQueryHandler implements QueryHandler
         $averageSpeeds = [];
 
         foreach ($candidates as $candidate) {
-            $candidateCellCount = (int) $candidate['cellCount'];
-            $candidateCells = $this->decodeCells($candidate['cells']);
-
-            // Passing the smaller set first keeps the intersection linear in the smaller set.
-            $intersection = $candidateCellCount <= $subjectCellCount
-                ? count(array_intersect_key($candidateCells, $subjectCells))
-                : count(array_intersect_key($subjectCells, $candidateCells));
-
-            if ($intersection < RouteGrid::THRESHOLD * max($subjectCellCount, $candidateCellCount)) {
-                continue;
-            }
-
-            $candidateDistance = (int) $candidate['distance'];
-            // Without the absolute ceiling the allowance grows with the route, leaving long routes
-            // without any geometric constraint at all.
-            $maxWaypointDrift = min(
-                RouteGrid::MAX_WAYPOINT_DRIFT_RATIO * min($subjectDistance, $candidateDistance),
-                RouteGrid::MAX_WAYPOINT_DRIFT_IN_METER,
+            $candidateFingerprint = RouteFingerprint::fromCompressed(
+                cellCount: (int) $candidate['cellCount'],
+                compressedCells: $candidate['cells'],
+                compressedWaypoints: $candidate['waypoints'],
+                distanceInMeter: (int) $candidate['distance'],
             );
-            $waypointDrift = $subjectWaypoints->maxDistanceInMeterTo($this->decodeWaypoints($candidate['waypoints']));
-            if ($waypointDrift > $maxWaypointDrift) {
+            if (!$subjectFingerprint->matches($candidateFingerprint)) {
                 continue;
             }
 
@@ -159,24 +148,5 @@ final readonly class FindRouteMatchesQueryHandler implements QueryHandler
         }
 
         return new FindRouteMatchesResponse($routeMatches);
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function decodeCells(string $cells): array
-    {
-        $decoded = Json::uncompressAndDecode($cells);
-        assert(is_array($decoded));
-
-        return array_flip($decoded);
-    }
-
-    private function decodeWaypoints(string $waypoints): RouteWaypoints
-    {
-        $decoded = Json::uncompressAndDecode($waypoints);
-        assert(is_array($decoded));
-
-        return RouteWaypoints::fromArray(array_values(array_map(intval(...), $decoded)));
     }
 }

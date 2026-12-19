@@ -22,6 +22,7 @@ Activity: Activity
 'Activity description': 'Activity description'
 'Activity management': 'Activity management'
 'Activity name': 'Activity name'
+'Activity type': 'Activity type'
 'Activity visibilities to import': 'Activity visibilities to import'
 Add: Add
 'Add Eddington': 'Add Eddington'
@@ -150,6 +151,7 @@ Daemon: Daemon
 'Date & time': 'Date & time'
 'Date range': 'Date range'
 'Date range based': 'Date range based'
+Day: Day
 'Define what needs doing and how often.': 'Define what needs doing and how often.'
 Delete: Delete
 'Delete activities': 'Delete activities'
@@ -174,6 +176,7 @@ Display: Display
 Distance: Distance
 'Do not download activity photos': 'Do not download activity photos'
 Done: Done
+'Download GPX': 'Download GPX'
 'Download backup': 'Download backup'
 'Download log file': 'Download log file'
 'Download original file': 'Download original file'
@@ -227,8 +230,10 @@ Female: Female
 'File upload': 'File upload'
 'File upload is only available in file import mode': 'File upload is only available in file import mode'
 Filename: Filename
+'Fill in at least one. Moving time is compared with how long the route took you before.': 'Fill in at least one. Moving time is compared with how long the route took you before.'
 'Fill in “Taken on” first.': 'Fill in “Taken on” first.'
 Filter: Filter
+'Find routes': 'Find routes'
 'First name': 'First name'
 'Fixed value': 'Fixed value'
 Friday: Friday
@@ -257,6 +262,7 @@ General: General
 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.'
 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel'
 Hours: Hours
+'How far a route may be off each value.': 'How far a route may be off each value.'
 'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'How often (in minutes, between 1 and 60) queued webhook events are processed.'
 If: If
 'If all of these match': 'If all of these match'
@@ -278,15 +284,19 @@ Import: Import
 'Imports new Strava activities.': 'Imports new Strava activities.'
 'In collection': 'In collection'
 'Include retired gear': 'Include retired gear'
+'Increase the tolerance or start over.': 'Increase the tolerance or start over.'
 Info: Info
 'Installed on': 'Installed on'
 Instance: Instance
 'Intro text': 'Intro text'
 'Invalid CSRF token.': 'Invalid CSRF token.'
 'Issuer URL': 'Issuer URL'
+'It is the only route left on your shortlist.': 'It is the only route left on your shortlist.'
 'It will not be suggested again. Its activities are not deleted.': 'It will not be suggested again. Its activities are not deleted.'
 'Its activities are not deleted. This action cannot be undone.': 'Its activities are not deleted. This action cannot be undone.'
+'Keep looking': 'Keep looking'
 Label: Label
+'Last done on {date}': 'Last done on {date}'
 'Last name': 'Last name'
 Latitude: Latitude
 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.'
@@ -296,6 +306,7 @@ Latitude: Latitude
 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.'
 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.'
 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.'
+Like: Like
 'Loading the route...': 'Loading the route...'
 'Local backup': 'Local backup'
 Locale: Locale
@@ -353,6 +364,7 @@ Monday: Monday
 'No location': 'No location'
 'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'No maintenance logs yet.'
+'No more routes to swipe.': 'No more routes to swipe.'
 'No recording devices yet.': 'No recording devices yet.'
 'No rule applies': 'No rule applies'
 'No rules selected yet.': 'No rules selected yet.'
@@ -361,6 +373,7 @@ Monday: Monday
 'No sport types selected': 'No sport types selected'
 'No suggestions found.': 'No suggestions found.'
 'No unit': 'No unit'
+Nope: Nope
 'Normal date format': 'Normal date format'
 'Not configured, API access is disabled': 'Not configured, API access is disabled'
 'Not configured, MCP server is disabled': 'Not configured, MCP server is disabled'
@@ -383,6 +396,7 @@ Notifications: Notifications
 'Only show activities with a map': 'Only show activities with a map'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": "Oops, looks like you've wandered off the map! 🗺️"
+Open: Open
 Operator: Operator
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.'
 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.'
@@ -429,6 +443,7 @@ Remove: Remove
 'Remove challenge': 'Remove challenge'
 'Remove command': 'Remove command'
 'Remove condition': 'Remove condition'
+'Remove from shortlist': 'Remove from shortlist'
 'Remove gear': 'Remove gear'
 'Remove goal': 'Remove goal'
 'Remove installation': 'Remove installation'
@@ -453,6 +468,9 @@ Retired: Retired
 'Return to app': 'Return to app'
 Ride: Ride
 'Rolling window (days)': 'Rolling window (days)'
+'Round {round}': 'Round {round}'
+'Route picker': 'Route picker'
+'Routes you swipe right end up here.': 'Routes you swipe right end up here.'
 Rules: Rules
 'Rules to apply': 'Rules to apply'
 Saturday: Saturday
@@ -464,6 +482,7 @@ Saving...: Saving...
 'Scheduled actions': 'Scheduled actions'
 'Search and add a single activity to the collection.': 'Search and add a single activity to the collection.'
 'Search by name, date or activity ID': 'Search by name, date or activity ID'
+Searching...: Searching...
 Seconds: Seconds
 Security: Security
 'See the {phpDateFormat}.': 'See the {phpDateFormat}.'
@@ -501,6 +520,7 @@ Services: Services
 Settings: Settings
 'Short date format': 'Short date format'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.'
+Shortlist: Shortlist
 'Show in dashboard widget': 'Show in dashboard widget'
 'Show options': 'Show options'
 'Show password': 'Show password'
@@ -525,6 +545,7 @@ Source: Source
 'Start date': 'Start date'
 'Start date and time': 'Start date and time'
 'Start hour of each period': 'Start hour of each period'
+'Start over': 'Start over'
 'Starts near': 'Starts near'
 'Stop processing further rules when this rule matches': 'Stop processing further rules when this rule matches'
 'Stops after match': 'Stops after match'
@@ -547,11 +568,15 @@ Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Sunday
 'Supported types': 'Supported types'
+'Swipe right to keep, left to drop, or tap the star if this is the one.': 'Swipe right to keep, left to drop, or tap the star if this is the one.'
+'Swipe right to shortlist, left to skip, or tap the star if this is the one.': 'Swipe right to shortlist, left to skip, or tap the star if this is the one.'
+'Swipe through routes you have done before and pick one for the day.': 'Swipe through routes you have done before and pick one for the day.'
 System: System
 'Taken on': 'Taken on'
 Task: Task
 'Task name': 'Task name'
 Tasks: Tasks
+'Tell us what you are up for to get route suggestions.': 'Tell us what you are up for to get route suggestions.'
 'Test automation rules': 'Test automation rules'
 'Test rules': 'Test rules'
 'The URL the app is hosted on.': 'The URL the app is hosted on.'
@@ -603,6 +628,7 @@ Tasks: Tasks
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'This component is fitted to multiple gears, pick the one you serviced.'
+'This is the one': 'This is the one'
 'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'This only removes the import record, the imported activity is kept.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'This page shows a different key every time it is opened, and only the one in your environment file is applied.'
@@ -618,6 +644,7 @@ Title: Title
 To: To
 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.'
 "Tokens are replaced with the activity's values when the rule runs.": "Tokens are replaced with the activity's values when the rule runs."
+Tolerance: Tolerance
 'Total size exceeds {max} MB': 'Total size exceeds {max} MB'
 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.'
 Tuesday: Tuesday
@@ -625,6 +652,7 @@ Tuesday: Tuesday
 Type: Type
 URL: URL
 'Unchecked activities are removed from the collection when you save.': 'Unchecked activities are removed from the collection when you save.'
+Undo: Undo
 Unit: Unit
 'Unit system': 'Unit system'
 'Units & language': 'Units & language'
@@ -642,6 +670,7 @@ Uploading...: Uploading...
 Username: Username
 'Verify token': 'Verify token'
 Version: Version
+'View last activity': 'View last activity'
 Warning: 警告
 'Weather and reverse geocoding have been retrieved.': 'Weather and reverse geocoding have been retrieved.'
 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.'
@@ -650,6 +679,7 @@ Wednesday: Wednesday
 Weekday: Weekday
 Weekdays: Weekdays
 Weigh-ins: Weigh-ins
+'What are you up for?': 'What are you up for?'
 'What is my FTP?': 'What is my FTP?'
 'What to import': 'What to import'
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes."
@@ -659,6 +689,7 @@ Weigh-ins: Weigh-ins
 'When enabled, activities without a route, like indoor rides, are left out.': 'When enabled, activities without a route, like indoor rides, are left out.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them."
 'When set, requests to the admin panel from any other IP address are rejected.': 'When set, requests to the admin panel from any other IP address are rejected.'
+'Which routes from your shortlist do you want to keep?': 'Which routes from your shortlist do you want to keep?'
 "Without a cover image, the first photo of the collection's activities is used.": "Without a cover image, the first photo of the collection's activities is used."
 'Workout type': 'Workout type'
 'You can add it back to your dashboard again later.': 'You can add it back to your dashboard again later.'
@@ -673,6 +704,7 @@ Weigh-ins: Weigh-ins
 'Your gender. Used to determine activity training load.': 'Your gender. Used to determine activity training load.'
 'Your measured max heart rate, applied from the given date onwards.': 'Your measured max heart rate, applied from the given date onwards.'
 'Your measured resting heart rate, applied from the given date onwards.': 'Your measured resting heart rate, applied from the given date onwards.'
+'Your route for {day}': 'Your route for {day}'
 Zone: Zone
 'Zoom level': 'Zoom level'
 'active days': 'active days'

@@ -1,0 +1,14 @@
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-700">
+    <span class="inline-flex items-center gap-1" title="{{ "Distance"|trans }}">
+        {{ svg('distance', 'size-4') }}
+        {{ candidate.getDistance()|renderMeasurement(candidate.getSportType().getActivityType().getDistancePrecision()) }}
+    </span>
+    <span class="inline-flex items-center gap-1" title="{{ "Elevation"|trans }}">
+        {{ svg('elevation', 'size-4') }}
+        {{ candidate.getElevation()|renderMeasurement(0) }}
+    </span>
+    <span class="inline-flex items-center gap-1" title="{{ "Moving time"|trans }}">
+        {{ svg('time', 'size-4') }}
+        {{ candidate.getMovingTimeFormatted() }}
+    </span>
+</div>

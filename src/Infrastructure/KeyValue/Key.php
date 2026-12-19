@@ -12,4 +12,5 @@ enum Key: string
     case AUTOMATION_RULES_BACKFILL = 'automationRulesBackfill';
     case DISMISSED_TRIP_SUGGESTIONS = 'dismissedTripSuggestions';
     case ACTIVITY_FILE_REFRESH = 'activityFileRefresh';
+    case ROUTE_PICKER = 'routePicker';
 }

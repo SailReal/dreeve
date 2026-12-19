@@ -1,0 +1,215 @@
+{% extends "html/admin/page/template.html.twig" %}
+{% block stylesheets %}
+    <link href="{{ relativeUrl(asset('libraries/leaflet/leaflet.min.css')) }}" rel="stylesheet"/>
+{% endblock %}
+{% block main %}
+    {% set day = session.getDayAsString() %}
+    {% set pageUrl = relativeUrl(path('admin_route_picker', {day: day})) %}
+    <div class="grid gap-4 xl:grid-cols-[22rem_minmax(0,1fr)]">
+        <div class="flex flex-col gap-4">
+            <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+                <h3 class="text-lg font-semibold">{{ "Route picker"|trans({}, 'admin') }}</h3>
+                <p class="mt-1 text-sm text-gray-500">
+                    {{ "Swipe through routes you have done before and pick one for the day."|trans({}, 'admin') }}
+                </p>
+                <form method="get" action="{{ relativeUrl(path('admin_route_picker')) }}" class="mt-4 flex items-end gap-2" data-route-picker-day-form>
+                    <div class="grow">
+                        <label for="route-picker-day">{{ "Day"|trans({}, 'admin') }}</label>
+                        <input type="date" id="route-picker-day" name="day" class="mt-1" value="{{ day }}" min="{{ today|date('Y-m-d') }}" required>
+                    </div>
+                    <button type="submit" class="btn--secondary">{{ "Open"|trans({}, 'admin') }}</button>
+                </form>
+            </div>
+            <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+                <h3 class="text-base font-semibold">{{ "What are you up for?"|trans({}, 'admin') }}</h3>
+                <p class="description">
+                    {{ "Fill in at least one. Moving time is compared with how long the route took you before."|trans({}, 'admin') }}
+                </p>
+                <form data-dispatch-command="{{ commands.saveCriteria }}" data-redirect="{{ pageUrl }}" class="mt-4 flex flex-col gap-4" data-route-picker-criteria>
+                    <div data-form-error class="form-error hidden" role="alert"></div>
+                    <input type="hidden" name="day" value="{{ day }}">
+                    <div>
+                        <label for="route-picker-activity-type">{{ "Activity type"|trans({}, 'admin') }}</label>
+                        <select id="route-picker-activity-type" name="activityType" class="mt-1">
+                            {% for activityType in activityTypes %}
+                                <option value="{{ activityType.value }}" {{ activityType == form.activityType ? 'selected' }}>{{ activityType|trans }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="route-picker-distance">{{ "Distance"|trans }} ({{ unitSystem.distanceSymbol() }})</label>
+                            <input type="number" id="route-picker-distance" name="distance" class="mt-1" min="0.1" step="0.1" inputmode="decimal" value="{{ form.distance }}">
+                        </div>
+                        <div>
+                            <label for="route-picker-elevation">{{ "Elevation"|trans }} ({{ unitSystem.elevationSymbol() }})</label>
+                            <input type="number" id="route-picker-elevation" name="elevation" class="mt-1" min="1" step="1" inputmode="numeric" value="{{ form.elevation }}">
+                        </div>
+                    </div>
+                    <fieldset>
+                        <legend class="block text-sm font-medium text-gray-700">{{ "Moving time"|trans }}</legend>
+                        <div class="mt-1 grid grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="route-picker-moving-time-hours" name="movingTime[hours]" min="0" max="48" step="1" inputmode="numeric" value="{{ form.movingTimeHours }}" aria-label="{{ "Hours"|trans({}, 'admin') }}">
+                                <span class="text-sm text-gray-500">h</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="route-picker-moving-time-minutes" name="movingTime[minutes]" min="0" max="59" step="1" inputmode="numeric" value="{{ form.movingTimeMinutes }}" aria-label="{{ "Minutes"|trans({}, 'admin') }}">
+                                <span class="text-sm text-gray-500">min</span>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div>
+                        <label for="route-picker-tolerance">{{ "Tolerance"|trans({}, 'admin') }} (%)</label>
+                        <input type="number" id="route-picker-tolerance" name="tolerance" class="mt-1" min="1" max="100" step="1" inputmode="numeric" value="{{ form.tolerance }}" required>
+                        <p class="description">{{ "How far a route may be off each value."|trans({}, 'admin') }}</p>
+                    </div>
+                    <div class="flex justify-end border-t border-gray-200 pt-4">
+                        <button type="submit" data-has-loading-state class="group btn--primary">
+                            <span class="label">{{ "Find routes"|trans({}, 'admin') }}</span>
+                            <span class="label--loading">{{ "Searching..."|trans({}, 'admin') }}</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4 min-w-0">
+            {% if pick %}
+                <div class="p-4 bg-white border-2 border-primary rounded-lg shadow-xs" data-route-picker-pick>
+                    <p class="text-xs font-semibold uppercase text-primary">
+                        {{ "Your route for {day}"|trans({'{day}': session.getDay().translatedFormat('l') ~ ', ' ~ session.getDay()|formatDate('normal')}, 'admin') }}
+                    </p>
+                    <h3 class="mt-1 text-lg font-semibold">{{ pick.getName() }}</h3>
+                    {% if isOnlyOneLeft %}
+                        <p class="text-sm text-gray-500">{{ "It is the only route left on your shortlist."|trans({}, 'admin') }}</p>
+                    {% endif %}
+                    {% include 'html/admin/page/route-picker/_route-stats.html.twig' with {candidate: pick} %}
+                    <div class="route-picker__map route-picker__map--large mt-4" data-route-picker-map data-route-picker-interactive
+                         data-route="{{ (routes[pick.getMostRecentActivityId() ~ ''] ?? [])|json_encode }}"></div>
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <a href="{{ relativeUrl(path('activity_gpx', {activityId: pick.getMostRecentActivityId()})) }}" type="button" class="btn--primary" download>
+                            {{ "Download GPX"|trans({}, 'admin') }}
+                        </a>
+                        <a href="{{ relativeUrl(path('activity', {activityId: pick.getMostRecentActivityId()})) }}" type="button" class="btn--secondary">
+                            {{ "View last activity"|trans({}, 'admin') }}
+                        </a>
+                        {% if not isOnlyOneLeft %}
+                            <form data-dispatch-command="{{ commands.swipe }}" class="inline-flex">
+                                <input type="hidden" name="day" value="{{ day }}">
+                                <input type="hidden" name="candidateKey" value="{{ pick.getKey() }}">
+                                <input type="hidden" name="decision" value="{{ decisions.like }}">
+                                <button type="submit" data-has-loading-state class="btn--secondary">{{ "Keep looking"|trans({}, 'admin') }}</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if not hasCriteria %}
+                <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+                    <div class="flex flex-col items-center justify-center gap-3 py-12 px-4 text-center">
+                        <span class="grid place-items-center size-12 rounded-full bg-gray-100 text-gray-400" aria-hidden="true">
+                            {{ svg('distance', 'size-6') }}
+                        </span>
+                        <span class="text-sm font-medium text-gray-800">{{ "Tell us what you are up for to get route suggestions."|trans({}, 'admin') }}</span>
+                    </div>
+                </div>
+            {% else %}
+                <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs"
+                     data-route-picker
+                     data-day="{{ day }}"
+                     data-mode="{{ isReconsidering ? 'reconsider' : 'discover' }}"
+                     data-swipe-command="{{ commands.swipe }}"
+                     data-undo-command="{{ commands.undo }}"
+                     data-can-undo="{{ session.canUndo() ? 'true' : 'false' }}">
+                    {% if isReconsidering %}
+                        <div class="mb-4 text-center">
+                            <p class="text-xs font-semibold uppercase text-primary">{{ "Round {round}"|trans({'{round}': session.getReconsiderRound()}, 'admin') }}</p>
+                            <p class="text-sm text-gray-700">{{ "Which routes from your shortlist do you want to keep?"|trans({}, 'admin') }}</p>
+                        </div>
+                    {% endif %}
+                    <div class="route-picker__deck" data-route-picker-deck>
+                        {% for candidate in deck %}
+                            <article class="route-picker__card" data-route-picker-card data-candidate-key="{{ candidate.getKey() }}" aria-label="{{ candidate.getName() }}">
+                                <div class="route-picker__map" data-route-picker-map data-route="{{ (routes[candidate.getMostRecentActivityId() ~ ''] ?? [])|json_encode }}"></div>
+                                <div class="flex flex-col gap-1.5 p-4">
+                                    <h4 class="truncate text-base font-semibold text-gray-900">{{ candidate.getName() }}</h4>
+                                    {% include 'html/admin/page/route-picker/_route-stats.html.twig' %}
+                                    <p class="flex items-center gap-1.5 text-xs text-gray-500">
+                                        {% if candidate.getStartingPointCountryCode() %}
+                                            <img src="{{ candidate.getStartingPointCountryCode()|countryIcon }}" width="14" class="rounded-xs" alt="{{ candidate.getStartingPointCountryCode()|upper }}">
+                                        {% endif %}
+                                        <span class="truncate">
+                                            {% if candidate.getStartingPoint() %}{{ candidate.getStartingPoint() }} · {% endif %}
+                                            {{ candidate.getNumberOfActivities() }}× ·
+                                            {{ "Last done on {date}"|trans({'{date}': candidate.getLastActivityOn()|formatDate('normal')}, 'admin') }}
+                                        </span>
+                                    </p>
+                                </div>
+                                <span class="route-picker__stamp route-picker__stamp--like" data-route-picker-stamp="like" aria-hidden="true">{{ "Like"|trans({}, 'admin') }}</span>
+                                <span class="route-picker__stamp route-picker__stamp--nope" data-route-picker-stamp="nope" aria-hidden="true">{{ "Nope"|trans({}, 'admin') }}</span>
+                                <span class="route-picker__stamp route-picker__stamp--super-like" data-route-picker-stamp="superLike" aria-hidden="true">{{ "This is the one"|trans({}, 'admin') }}</span>
+                                <template data-route-picker-shortlist-template>
+                                    {% include 'html/admin/page/route-picker/_shortlist-item.html.twig' %}
+                                </template>
+                            </article>
+                        {% endfor %}
+                        <div class="route-picker__empty">
+                            <span class="text-sm font-medium text-gray-800">{{ "No more routes to swipe."|trans({}, 'admin') }}</span>
+                            <span class="text-xs text-gray-500">{{ "Increase the tolerance or start over."|trans({}, 'admin') }}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-center gap-4">
+                        <button type="button" class="unstyled route-picker__button route-picker__button--undo" data-route-picker-action="undo" title="{{ "Undo"|trans({}, 'admin') }} (Backspace)" disabled>
+                            <span class="sr-only">{{ "Undo"|trans({}, 'admin') }}</span>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9h13a5 5 0 0 1 0 10H7M3 9l4-4M3 9l4 4"/></svg>
+                        </button>
+                        <button type="button" class="unstyled route-picker__button route-picker__button--nope" data-route-picker-action="{{ decisions.nope }}" title="{{ "Nope"|trans({}, 'admin') }} (←)">
+                            <span class="sr-only">{{ "Nope"|trans({}, 'admin') }}</span>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18 18 6M6 6l12 12"/></svg>
+                        </button>
+                        <button type="button" class="unstyled route-picker__button route-picker__button--super-like" data-route-picker-action="{{ decisions.superLike }}" title="{{ "This is the one"|trans({}, 'admin') }} (↑)">
+                            <span class="sr-only">{{ "This is the one"|trans({}, 'admin') }}</span>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M11.083 3.574a1 1 0 0 1 1.834 0l2.062 4.6 5.013.533a1 1 0 0 1 .567 1.744l-3.75 3.37 1.05 4.931a1 1 0 0 1-1.484 1.078L12 17.31l-4.375 2.52a1 1 0 0 1-1.484-1.078l1.05-4.93-3.75-3.371a1 1 0 0 1 .567-1.744l5.013-.533 2.062-4.6Z"/></svg>
+                        </button>
+                        <button type="button" class="unstyled route-picker__button route-picker__button--like" data-route-picker-action="{{ decisions.like }}" title="{{ "Like"|trans({}, 'admin') }} (→)">
+                            <span class="sr-only">{{ "Like"|trans({}, 'admin') }}</span>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
+                        </button>
+                    </div>
+                    <p class="mt-2 text-center text-xs text-gray-500">
+                        {% if isReconsidering %}
+                            {{ "Swipe right to keep, left to drop, or tap the star if this is the one."|trans({}, 'admin') }}
+                        {% else %}
+                            {{ "Swipe right to shortlist, left to skip, or tap the star if this is the one."|trans({}, 'admin') }}
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+
+            {% if hasCriteria or shortlist is not empty %}
+                <div class="bg-white border border-gray-200 rounded-lg shadow-xs">
+                    <div class="flex items-center justify-between gap-4 p-4">
+                        <h3 class="text-base font-semibold">
+                            {{ "Shortlist"|trans({}, 'admin') }}
+                            <span class="ms-1 text-sm font-normal text-gray-500" data-route-picker-shortlist-count>{{ shortlist|length }}</span>
+                        </h3>
+                        <form data-dispatch-command="{{ commands.reset }}" class="inline-flex">
+                            <input type="hidden" name="day" value="{{ day }}">
+                            <button type="submit" data-has-loading-state class="btn--secondary btn--small">{{ "Start over"|trans({}, 'admin') }}</button>
+                        </form>
+                    </div>
+                    <p class="px-4 pb-4 text-sm text-gray-500 {{ shortlist is not empty ? 'hidden' }}" data-route-picker-shortlist-empty>
+                        {{ "Routes you swipe right end up here."|trans({}, 'admin') }}
+                    </p>
+                    <ul data-route-picker-shortlist>
+                        {% for candidate in shortlist %}
+                            {% include 'html/admin/page/route-picker/_shortlist-item.html.twig' %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock main %}
